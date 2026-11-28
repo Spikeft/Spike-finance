@@ -53,6 +53,12 @@
           "image": "./assets/images/spikeblacklogo@3x.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Spike to use Face ID to unlock your account and authorize transactions."
+        }
       ]
     ],
     "experiments": {

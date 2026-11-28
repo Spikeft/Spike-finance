@@ -1,6 +1,6 @@
 import React, { type ComponentProps } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Tabs } from 'expo-router';
+import { router, type Tabs } from 'expo-router';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -68,7 +68,15 @@ export function HomeTabBar({ state, descriptors, navigation }: HomeTabBarProps) 
           });
 
           if (!isFocused && !event?.defaultPrevented) {
-            navigation?.navigate(route.name, route.params);
+            if (navigation?.navigate) {
+              navigation.navigate(route.name, route.params);
+            } else {
+              const targetPath =
+                route.name === 'index'
+                  ? '/dashboard/home'
+                  : (`/dashboard/home/${route.name}` as const);
+              router.navigate(targetPath as any);
+            }
           }
         };
 
@@ -136,12 +144,15 @@ export function HomeTabBar({ state, descriptors, navigation }: HomeTabBarProps) 
       style={[styles.wrapper, { paddingBottom: bottomPadding }]}
     >
       {useGlass ? (
-        <GlassView
-          glassEffectStyle="regular"
-          style={styles.glassPill}
-        >
+        <View style={styles.glassPill}>
+          <GlassView
+            glassEffectStyle="regular"
+            isInteractive
+            pointerEvents="none"
+            style={StyleSheet.absoluteFill}
+          />
           {pillContent}
-        </GlassView>
+        </View>
       ) : (
         <View style={styles.fallbackPill}>{pillContent}</View>
       )}
@@ -155,6 +166,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+    zIndex: 50,
     alignItems: 'center',
     justifyContent: 'flex-end',
     paddingTop: 12,

@@ -10,6 +10,6 @@ dist
 .env-local
 
 
-**/.env
 
 *.apk
+config.bat

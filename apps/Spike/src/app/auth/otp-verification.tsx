@@ -46,7 +46,7 @@ const OtpVerification = () => {
     const [isVerifying, setIsVerifying] = useState(false);
     const [resendCooldown, setResendCooldown] = useState(0);
     const { identifier, type } = useLoginState((state) => state);
-    const { setUser, setIsInitialized } = useActiveUserState((state) => state);
+    const { setUser, setIsLoggedIn, setIsInitialized } = useActiveUserState((state) => state);
     const deviceId = useDeviceId();
 
     // API Call
@@ -115,12 +115,20 @@ const OtpVerification = () => {
             SecureStore.setItem(STORAGE_KEY.SESSION_ID, authData.sessionId);
         }
 
-        // do the onboarding check
+        if (authData?.user && authData?.accessToken) {
+            setIsLoggedIn(true);
+            setIsInitialized(true);
+        }
+
+        // do the onboarding check — clear auth stack so user cannot go back to OTP/login
         const user = authData?.user;
+        if (router.canDismiss()) {
+            router.dismissAll();
+        }
         if (!user?.firstName && !user?.lastName && !user?.bvn && !user?.NIN) {
-            router.push('/auth/onboarding');
+            router.replace('/auth/onboarding');
         } else {
-            router.push('/dashboard/home/explore');
+            router.replace('/dashboard/home');
         }
     };
 

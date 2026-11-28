@@ -28,7 +28,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>spike</string>
-				<string>com.dandolla98.Spike</string>
+				<string>com.Spikeft</string>
 			</array>
 		</dict>
 	</array>
@@ -45,6 +45,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Allow Spike to use Face ID to unlock your account and authorize transactions.</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route</string>

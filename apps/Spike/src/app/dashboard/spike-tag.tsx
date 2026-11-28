@@ -146,13 +146,29 @@ export default function SpikeTagScreen() {
         }
     };
 
+    const handleBack = () => {
+        setInputError(undefined);
+        if (isEditing && hasTag) {
+            setTagInput(currentTag);
+            setIsEditing(false);
+            return;
+        }
+        if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.replace('/dashboard/home');
+        }
+    };
+
     const handleDiscard = () => {
         setInputError(undefined);
         if (hasTag) {
             setTagInput(currentTag);
             setIsEditing(false);
-        } else {
+        } else if (router.canGoBack()) {
             router.back();
+        } else {
+            router.replace('/dashboard/home');
         }
     };
 
@@ -187,7 +203,7 @@ export default function SpikeTagScreen() {
                 {/* Top Bar */}
                 <View className="flex-row items-center justify-between">
                     <Pressable
-                        onPress={handleDiscard}
+                        onPress={handleBack}
                         hitSlop={8}
                         accessibilityRole="button"
                         accessibilityLabel="Go back"

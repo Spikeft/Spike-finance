@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
+import { generateAvatar } from '@spike/shared'
 
 interface HomeHeaderProps {
   firstName: string;
@@ -24,7 +25,7 @@ export function HomeHeader({
         <View style={styles.avatarWrapper}>
           <View style={styles.avatarCircle}>
             <Image
-              source={require('@/assets/images/home/avatar-zara.svg')}
+              source={{ uri: generateAvatar(firstName, 'png') }}
               contentFit="contain"
               style={styles.avatarImage}
             />

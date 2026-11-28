@@ -40,8 +40,54 @@ export type CreatePinPayload = {
     pin: string;
 };
 
+export type VerifyPinPayload = {
+    pin: string;
+};
+
+export type RefreshTokenPayload = {
+    refreshToken: string;
+};
+
 export type RegisterPushTokenPayload = {
     pushToken: string;
+};
+
+export type RegisterBiometricPayload = {
+    deviceId: string;
+    publicKey: string;
+    keyAlgorithm?: 'ES256' | 'RS256' | 'EdDSA';
+    deviceName?: string;
+    deviceType?: 'IOS' | 'Android';
+    location?: string;
+};
+
+export type BiometricChallengePayload = {
+    deviceId: string;
+    identifier?: string;
+    userId?: string;
+};
+
+export type BiometricChallengeResponse = {
+    challengeId: string;
+    challenge: string;
+    expiresAt: string;
+};
+
+export type VerifyBiometricPayload = {
+    deviceId: string;
+    challengeId: string;
+    signature: string;
+    identifier?: string;
+    userId?: string;
+};
+
+export type VerifyBiometricResponse = {
+    message: string;
+    user: any;
+    sessionId: string;
+    accessToken: string;
+    refreshToken: string;
+    expiresIn: number;
 };
 
 export type CreateSpikeTagPayload = {

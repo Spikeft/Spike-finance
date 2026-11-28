@@ -3,7 +3,12 @@ PODS:
     - ReactNativeDependencies
   - DoubleConversion (1.1.6):
     - ReactNativeDependencies
-  - EXConstants (58.0.15):
+  - EASClient (58.0.2):
+    - ExpoModulesCore
+  - EXConstants (58.0.16):
+    - ExpoModulesCore
+  - EXJSONUtils (58.0.1)
+  - EXManifests (58.0.1):
     - ExpoModulesCore
   - Expo (58.0.23):
     - ExpoModulesCore
@@ -34,6 +39,8 @@ PODS:
     - Yoga
   - ExpoAsset (58.0.20):
     - ExpoModulesCore
+  - ExpoCrypto (58.0.8):
+    - ExpoModulesCore
   - ExpoDevice (58.0.5):
     - ExpoModulesCore
   - ExpoDomWebView (58.0.2):
@@ -49,6 +56,8 @@ PODS:
   - ExpoKeepAwake (58.0.3):
     - ExpoModulesCore
   - ExpoLinking (58.0.16):
+    - ExpoModulesCore
+  - ExpoLocalAuthentication (58.0.3):
     - ExpoModulesCore
   - ExpoLogBox (58.0.15):
     - React-Core
@@ -91,6 +100,8 @@ PODS:
   - ExpoRouter (58.0.30):
     - ExpoModulesCore
     - RNScreens
+  - ExpoSecureStore (58.0.3):
+    - ExpoModulesCore
   - ExpoSplashScreen (58.0.13):
     - ExpoModulesCore
   - ExpoStatusBar (58.0.4):
@@ -104,6 +115,38 @@ PODS:
     - ExpoModulesWorklets
     - React-RCTFabric
   - ExpoWebBrowser (58.0.7):
+    - ExpoModulesCore
+  - EXStructuredHeaders (58.0.1)
+  - EXUpdates (58.0.22):
+    - EASClient
+    - EXManifests
+    - ExpoModulesCore
+    - EXStructuredHeaders
+    - EXUpdatesInterface
+    - hermes-engine
+    - RCTRequired
+    - RCTTypeSafety
+    - ReachabilitySwift
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - EXUpdatesInterface (58.0.1):
     - ExpoModulesCore
   - fast_float (8.0.0):
     - ReactNativeDependencies
@@ -132,6 +175,7 @@ PODS:
     - FBLazyVector (= 0.88.1)
     - RCTRequired (= 0.88.1)
     - React-Core (= 0.88.1)
+  - ReachabilitySwift (5.2.4)
   - React (0.88.1):
     - React-Core (= 0.88.1)
     - React-Core/DevSupport (= 0.88.1)
@@ -2196,9 +2240,13 @@ PODS:
 DEPENDENCIES:
   - boost (from `build/rndeps-facades/boost`)
   - DoubleConversion (from `build/rndeps-facades/DoubleConversion`)
-  - "EXConstants (from `../../../node_modules/.pnpm/expo-constants@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-co_f643096e6c27ecb07ea6669b51bf3ea3/node_modules/expo-constants/ios`)"
+  - "EASClient (from `../../../node_modules/.pnpm/expo-eas-client@58.0.2/node_modules/expo-eas-client/ios`)"
+  - "EXConstants (from `../../../node_modules/.pnpm/expo-constants@58.0.16_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-co_911b057ed3ffe15a2777656ea19e8f4f/node_modules/expo-constants/ios`)"
+  - "EXJSONUtils (from `../../../node_modules/.pnpm/expo-json-utils@58.0.1/node_modules/expo-json-utils/ios`)"
+  - "EXManifests (from `../../../node_modules/.pnpm/expo-manifests@58.0.1_expo@58.0.23/node_modules/expo-manifests/ios`)"
   - "Expo (from `../../../node_modules/.pnpm/expo@58.0.23_@babel+core@7.29.13_supports-color@8.1.1__@expo+dom-webview@58.0.2_@expo+m_f33a0bc74ea942ea41f5c8164fc1cc67/node_modules/expo`)"
   - "ExpoAsset (from `../../../node_modules/.pnpm/expo-asset@58.0.20_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-color@_35381b850140400b9546f4c1e89b9926/node_modules/expo-asset/ios`)"
+  - "ExpoCrypto (from `../../../node_modules/.pnpm/expo-crypto@58.0.8_expo@58.0.23/node_modules/expo-crypto/ios`)"
   - "ExpoDevice (from `../../../node_modules/.pnpm/expo-device@58.0.5_expo@58.0.23/node_modules/expo-device/ios`)"
   - "ExpoDomWebView (from `../../../node_modules/.pnpm/@expo+dom-webview@58.0.2_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-_6bad196609808bab6f685f121dc4e31b/node_modules/@expo/dom-webview/ios`)"
   - "ExpoFileSystem (from `../../../node_modules/.pnpm/expo-file-system@58.0.13_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-_f4c00383ce818b605a4160b8106a5dc4/node_modules/expo-file-system/ios/ExpoFileSystem.podspec`)"
@@ -2207,18 +2255,23 @@ DEPENDENCIES:
   - "ExpoImage (from `../../../node_modules/.pnpm/expo-image@58.0.18_expo@58.0.23_react-native-web@0.21.4_react-dom@19.3.0_react@19.3.0___05acfa203fb318bfbf8d4fcef38f6d37/node_modules/expo-image/ios/ExpoImage.podspec`)"
   - "ExpoKeepAwake (from `../../../node_modules/.pnpm/expo-keep-awake@58.0.3_expo@58.0.23_react@19.3.0/node_modules/expo-keep-awake/ios`)"
   - "ExpoLinking (from `../../../node_modules/.pnpm/expo-linking@58.0.16_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-colo_5fcc8be49c22566aeacb5c45b1ed3d03/node_modules/expo-linking/ios`)"
+  - "ExpoLocalAuthentication (from `../../../node_modules/.pnpm/expo-local-authentication@58.0.3_expo@58.0.23/node_modules/expo-local-authentication/ios`)"
   - "ExpoLogBox (from `../../../node_modules/.pnpm/@expo+log-box@58.0.15_@expo+dom-webview@58.0.2_expo@58.0.23_react-native@0.88.1_@babel+_56065342c616092af2aae96c4673287d/node_modules/@expo/log-box`)"
   - "ExpoModulesCore (from `../../../node_modules/.pnpm/expo-modules-core@58.0.30_react-native-worklets@0.13.0_@babel+core@7.29.13_supports-col_afb2091986de54593a07868558174511/node_modules/expo-modules-core/ExpoModulesCore.podspec`)"
   - "ExpoModulesJSI (from `../../../node_modules/.pnpm/expo-modules-jsi@58.0.22_react-native@0.88.1_@babel+core@7.29.13_supports-color@8.1.1___9239434a825af1f1e19342e75aba4ea6/node_modules/expo-modules-jsi/apple`)"
   - "ExpoModulesWorklets (from `../../../node_modules/.pnpm/expo-modules-core@58.0.30_react-native-worklets@0.13.0_@babel+core@7.29.13_supports-col_afb2091986de54593a07868558174511/node_modules/expo-modules-core/ExpoModulesWorklets.podspec`)"
   - "ExpoModulesWorkletsAdapter (from `../../../node_modules/.pnpm/expo-modules-core@58.0.30_react-native-worklets@0.13.0_@babel+core@7.29.13_supports-col_afb2091986de54593a07868558174511/node_modules/expo-modules-core`)"
-  - "ExpoRouter (from `../../../node_modules/.pnpm/expo-router@58.0.30_7f07a146fc29d6428a427993c93f3a93/node_modules/expo-router/ios`)"
+  - "ExpoRouter (from `../../../node_modules/.pnpm/expo-router@58.0.30_3ca89590ea576b7c762c386c66212b14/node_modules/expo-router/ios`)"
+  - "ExpoSecureStore (from `../../../node_modules/.pnpm/expo-secure-store@58.0.3_expo@58.0.23/node_modules/expo-secure-store/ios`)"
   - "ExpoSplashScreen (from `../../../node_modules/.pnpm/expo-splash-screen@58.0.13_expo@58.0.23_supports-color@8.1.1_typescript@6.0.3/node_modules/expo-splash-screen/ios`)"
   - "ExpoStatusBar (from `../../../node_modules/.pnpm/expo-status-bar@58.0.4_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-co_f1a7016c2ccc10e99d44168d33cd17d9/node_modules/expo-status-bar/ios`)"
   - "ExpoSymbols (from `../../../node_modules/.pnpm/expo-symbols@58.0.4_expo-font@58.0.11_expo@58.0.23_react-native@0.88.1_@babel+core@7.29_fb96b5af3469ade39336ec9ae108cfb1/node_modules/expo-symbols/ios`)"
   - "ExpoSystemUI (from `../../../node_modules/.pnpm/expo-system-ui@58.0.7_expo@58.0.23_react-native-web@0.21.4_react-dom@19.3.0_react@19.3._3708de1c2d7a5071bba937c9a361f256/node_modules/expo-system-ui/ios`)"
   - "ExpoUI (from `../../../node_modules/.pnpm/@expo+ui@58.0.27_@babel+core@7.29.13_supports-color@8.1.1__expo@58.0.23_react-dom@19.3._b86afb01b9711de2305f8cfeb97a1cdf/node_modules/@expo/ui/ios`)"
   - "ExpoWebBrowser (from `../../../node_modules/.pnpm/expo-web-browser@58.0.7_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-c_fb7eefca23c5a98c611cff75d97cc47a/node_modules/expo-web-browser/ios`)"
+  - "EXStructuredHeaders (from `../../../node_modules/.pnpm/expo-structured-headers@58.0.1/node_modules/expo-structured-headers/ios`)"
+  - "EXUpdates (from `../../../node_modules/.pnpm/expo-updates@58.0.22_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-colo_2c8fd1c4195cd6eb95dd7db66fd8ef08/node_modules/expo-updates/ios`)"
+  - "EXUpdatesInterface (from `../../../node_modules/.pnpm/expo-updates-interface@58.0.1_expo@58.0.23/node_modules/expo-updates-interface/ios`)"
   - fast_float (from `build/rndeps-facades/fast_float`)
   - FBLazyVector (from `build/rncore-facades/FBLazyVector`)
   - fmt (from `build/rndeps-facades/fmt`)
@@ -2311,17 +2364,29 @@ DEPENDENCIES:
   - SocketRocket (from `build/rndeps-facades/SocketRocket`)
   - Yoga (from `build/rncore-facades/Yoga`)
 
+SPEC REPOS:
+  trunk:
+    - ReachabilitySwift
+
 EXTERNAL SOURCES:
   boost:
     :path: build/rndeps-facades/boost
   DoubleConversion:
     :path: build/rndeps-facades/DoubleConversion
+  EASClient:
+    :path: "../../../node_modules/.pnpm/expo-eas-client@58.0.2/node_modules/expo-eas-client/ios"
   EXConstants:
-    :path: "../../../node_modules/.pnpm/expo-constants@58.0.15_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-co_f643096e6c27ecb07ea6669b51bf3ea3/node_modules/expo-constants/ios"
+    :path: "../../../node_modules/.pnpm/expo-constants@58.0.16_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-co_911b057ed3ffe15a2777656ea19e8f4f/node_modules/expo-constants/ios"
+  EXJSONUtils:
+    :path: "../../../node_modules/.pnpm/expo-json-utils@58.0.1/node_modules/expo-json-utils/ios"
+  EXManifests:
+    :path: "../../../node_modules/.pnpm/expo-manifests@58.0.1_expo@58.0.23/node_modules/expo-manifests/ios"
   Expo:
     :path: "../../../node_modules/.pnpm/expo@58.0.23_@babel+core@7.29.13_supports-color@8.1.1__@expo+dom-webview@58.0.2_@expo+m_f33a0bc74ea942ea41f5c8164fc1cc67/node_modules/expo"
   ExpoAsset:
     :path: "../../../node_modules/.pnpm/expo-asset@58.0.20_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-color@_35381b850140400b9546f4c1e89b9926/node_modules/expo-asset/ios"
+  ExpoCrypto:
+    :path: "../../../node_modules/.pnpm/expo-crypto@58.0.8_expo@58.0.23/node_modules/expo-crypto/ios"
   ExpoDevice:
     :path: "../../../node_modules/.pnpm/expo-device@58.0.5_expo@58.0.23/node_modules/expo-device/ios"
   ExpoDomWebView:
@@ -2338,6 +2403,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/expo-keep-awake@58.0.3_expo@58.0.23_react@19.3.0/node_modules/expo-keep-awake/ios"
   ExpoLinking:
     :path: "../../../node_modules/.pnpm/expo-linking@58.0.16_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-colo_5fcc8be49c22566aeacb5c45b1ed3d03/node_modules/expo-linking/ios"
+  ExpoLocalAuthentication:
+    :path: "../../../node_modules/.pnpm/expo-local-authentication@58.0.3_expo@58.0.23/node_modules/expo-local-authentication/ios"
   ExpoLogBox:
     :path: "../../../node_modules/.pnpm/@expo+log-box@58.0.15_@expo+dom-webview@58.0.2_expo@58.0.23_react-native@0.88.1_@babel+_56065342c616092af2aae96c4673287d/node_modules/@expo/log-box"
   ExpoModulesCore:
@@ -2349,7 +2416,9 @@ EXTERNAL SOURCES:
   ExpoModulesWorkletsAdapter:
     :path: "../../../node_modules/.pnpm/expo-modules-core@58.0.30_react-native-worklets@0.13.0_@babel+core@7.29.13_supports-col_afb2091986de54593a07868558174511/node_modules/expo-modules-core"
   ExpoRouter:
-    :path: "../../../node_modules/.pnpm/expo-router@58.0.30_7f07a146fc29d6428a427993c93f3a93/node_modules/expo-router/ios"
+    :path: "../../../node_modules/.pnpm/expo-router@58.0.30_3ca89590ea576b7c762c386c66212b14/node_modules/expo-router/ios"
+  ExpoSecureStore:
+    :path: "../../../node_modules/.pnpm/expo-secure-store@58.0.3_expo@58.0.23/node_modules/expo-secure-store/ios"
   ExpoSplashScreen:
     :path: "../../../node_modules/.pnpm/expo-splash-screen@58.0.13_expo@58.0.23_supports-color@8.1.1_typescript@6.0.3/node_modules/expo-splash-screen/ios"
   ExpoStatusBar:
@@ -2362,6 +2431,12 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/@expo+ui@58.0.27_@babel+core@7.29.13_supports-color@8.1.1__expo@58.0.23_react-dom@19.3._b86afb01b9711de2305f8cfeb97a1cdf/node_modules/@expo/ui/ios"
   ExpoWebBrowser:
     :path: "../../../node_modules/.pnpm/expo-web-browser@58.0.7_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-c_fb7eefca23c5a98c611cff75d97cc47a/node_modules/expo-web-browser/ios"
+  EXStructuredHeaders:
+    :path: "../../../node_modules/.pnpm/expo-structured-headers@58.0.1/node_modules/expo-structured-headers/ios"
+  EXUpdates:
+    :path: "../../../node_modules/.pnpm/expo-updates@58.0.22_expo@58.0.23_react-native@0.88.1_@babel+core@7.29.13_supports-colo_2c8fd1c4195cd6eb95dd7db66fd8ef08/node_modules/expo-updates/ios"
+  EXUpdatesInterface:
+    :path: "../../../node_modules/.pnpm/expo-updates-interface@58.0.1_expo@58.0.23/node_modules/expo-updates-interface/ios"
   fast_float:
     :path: build/rndeps-facades/fast_float
   FBLazyVector:
@@ -2547,9 +2622,13 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
-  EXConstants: c1eb9dab7494834d85aa347165da9718cdfc21a6
+  EASClient: 672e41a9aa3481e4f4efbea7fc001573d9a7fa85
+  EXConstants: aeda76f4be923fc719522ae162dd0b8c6483f9cc
+  EXJSONUtils: d59bf6b18639752631a81818559b2675a46f99e2
+  EXManifests: b0b83ad894166f7e080b18814c5e73aed46e366e
   Expo: 5e153ccf91cc18517c0d0d43c90fd2fdc19eac80
   ExpoAsset: c080026976ef8f00dca12c4958c658b2ebd4d4e0
+  ExpoCrypto: f9eb48ae9cda6a90357a693b44cc0bda89f6af4a
   ExpoDevice: 77a9816436a09a0bfc00f5ace649c6ccb219b96d
   ExpoDomWebView: b2a6d681b9d34c23b1f584321386ca8da1d36afb
   ExpoFileSystem: b619d80b490c53117a9a9c976021a4ce5a9da440
@@ -2558,18 +2637,23 @@ SPEC CHECKSUMS:
   ExpoImage: 1fea785e0480502eb9b5a7cf65257e0f5a3e2b75
   ExpoKeepAwake: fd18a5d233329013c578030ad399d8e10b252b5f
   ExpoLinking: 5d3b9857e4bc4200df3ae9279795440cbb3c4b24
+  ExpoLocalAuthentication: bed4d1e82a02a372fc7e2d82d9cde527a9a60e95
   ExpoLogBox: 9bfba7bb99c806b678703e6c62323f3c4785e706
   ExpoModulesCore: e3768da8937eb527e6c08954e3747d6e243fc231
   ExpoModulesJSI: 600554f1b699e994b78398d87a39d477b6cd4bed
   ExpoModulesWorklets: 25684e76e7b886dd31bf4538c3fd657bf07a694b
   ExpoModulesWorkletsAdapter: 142221fc4e522a2b68b27d110ca6b57e1ea72417
   ExpoRouter: 02792d7e25c9095634a56c5b7256556674411212
+  ExpoSecureStore: 76bccb307911bd866852e6161dda9b1e8e281b99
   ExpoSplashScreen: 6acdd0b6a179e5d834398d5ed29da633113d32c4
   ExpoStatusBar: 56aa9746e1bee4d8adbab12f4d7efc97000ac49f
   ExpoSymbols: 1260e741b35b6fd105942779895418db306645c8
   ExpoSystemUI: bfbae2409cccd81019ac00a8f57a8724f0534cfd
   ExpoUI: 31a8539381c30cc0d1efbc111e2b384ed25b21f5
   ExpoWebBrowser: 2156882323a8634b7f01a8e2595d52187eb42fea
+  EXStructuredHeaders: d38b81fb2ff838c15bf28135deb247e76293d2b9
+  EXUpdates: 9537798f596d007126973f4176c18b346b6212cd
+  EXUpdatesInterface: 1c6a522d0eb0485f4de3fa55d0316288763b3f10
   fast_float: 7c925d1cebf8328d4018d061f49377e9f887e3b4
   FBLazyVector: 07cb4c5b92110c132f2bb73b908e87f35cbe0a19
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
@@ -2581,6 +2665,7 @@ SPEC CHECKSUMS:
   RCTSwiftUI: 15509267fa8f2c9add320d4f8bca1bf341e2744e
   RCTSwiftUIWrapper: 21b972be3583a766ff6ab26d875e0d65cf517e7f
   RCTTypeSafety: e83720d5a0fc095a2cbd0f431cf16762de30f85f
+  ReachabilitySwift: 32793e867593cfc1177f5d16491e3a197d2fccda
   React: 137135ec8ba49581ff298b915372f8d37cc9ad73
   React-bridging: 48b96b1b423710103381dd90478513fff84456c4
   React-callinvoker: 8eb02682e7fc3ddc0e25a8d96eb5733c367436e8

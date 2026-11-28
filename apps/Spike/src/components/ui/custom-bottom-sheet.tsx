@@ -8,6 +8,7 @@ import {
     Pressable,
     ScrollView,
     StyleSheet,
+    Text,
     View,
     ViewStyle,
 } from 'react-native';
@@ -29,6 +30,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 export interface CustomBottomSheetProps {
     visible: boolean;
     onClose: () => void;
+    title?: string;
     height?: DimensionValue;
     maxHeight?: DimensionValue;
     children?: React.ReactNode;
@@ -46,6 +48,7 @@ const SLIDE_OFFSET = 600;
 export default function CustomBottomSheet({
     visible,
     onClose,
+    title,
     height,
     maxHeight = '88%',
     children,
@@ -182,45 +185,57 @@ export default function CustomBottomSheet({
                         </GestureDetector>
                     ) : null}
 
-                    {/* Top Close Button Row */}
-                    {showCloseButton ? (
-                        <View className="px-5 pt-1 pb-2 flex-row items-center">
-                            <Pressable
-                                onPress={onClose}
-                                hitSlop={8}
-                                accessibilityRole="button"
-                                accessibilityLabel="Close"
-                                className="w-11 h-11 rounded-full bg-white items-center justify-center active:opacity-75"
-                                style={{
-                                    shadowColor: '#000',
-                                    shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.08,
-                                    shadowRadius: 8,
-                                    elevation: 3,
-                                }}
-                            >
-                                <SymbolView
-                                    name={{
-                                        ios: 'xmark',
-                                        android: 'close',
-                                        web: 'close',
+                    {/* Top Close Button & Optional Centered Title Row */}
+                    {showCloseButton || title ? (
+                        <View className="px-5 pt-1 pb-2 flex-row items-center justify-between">
+                            {showCloseButton ? (
+                                <Pressable
+                                    onPress={onClose}
+                                    hitSlop={8}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Close"
+                                    className="w-11 h-11 rounded-full bg-white items-center justify-center active:opacity-75"
+                                    style={{
+                                        shadowColor: '#000',
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.08,
+                                        shadowRadius: 8,
+                                        elevation: 3,
                                     }}
-                                    size={17}
-                                    weight="medium"
-                                    tintColor="#18181B"
-                                />
-                            </Pressable>
+                                >
+                                    <SymbolView
+                                        name={{
+                                            ios: 'xmark',
+                                            android: 'close',
+                                            web: 'close',
+                                        }}
+                                        size={17}
+                                        weight="medium"
+                                        tintColor="#18181B"
+                                    />
+                                </Pressable>
+                            ) : (
+                                <View className="w-11" />
+                            )}
+
+                            {title ? (
+                                <Text className="font-figtree-bold text-[17px] text-text-black text-center">
+                                    {title}
+                                </Text>
+                            ) : null}
+
+                            <View className="w-11" />
                         </View>
                     ) : null}
 
                     {/* Sheet Body Slot */}
                     {scrollable ? (
                         <ScrollView
-                            className="flex-1"
+                            className={height ? 'flex-1' : 'shrink'}
                             contentContainerStyle={{
                                 paddingHorizontal: 20,
                                 paddingBottom: 24,
-                                flexGrow: 1,
+                                ...(height ? { flexGrow: 1 } : {}),
                             }}
                             keyboardShouldPersistTaps="handled"
                             showsVerticalScrollIndicator={false}

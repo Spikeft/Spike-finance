@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
 import React, { useRef } from 'react';
 import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
+import { generateAvatar } from '@spike/shared'
 
 export type TagAvailabilityStatus = 'idle' | 'checking' | 'available' | 'taken' | 'invalid';
 
@@ -110,7 +111,7 @@ export default function SpikeTagCard({
                         }}
                     >
                         <Image
-                            source={require('@/assets/images/home/avatar-zara.svg')}
+                            source={{ uri: generateAvatar(fullName, 'png') }}
                             contentFit="contain"
                             style={{ width: 72, height: 68, marginBottom: -2 }}
                         />
@@ -195,7 +196,7 @@ export default function SpikeTagCard({
                                     </Text>
                                 </View>
                             ) : availabilityStatus === 'taken' ||
-                              availabilityStatus === 'invalid' ? (
+                                availabilityStatus === 'invalid' ? (
                                 <View className="flex-row items-center gap-1">
                                     <SymbolView
                                         name={{
@@ -248,7 +249,7 @@ export default function SpikeTagCard({
                                 {fullName}
                             </Text>
                         </Pressable>
-
+                        {/* 
                         {onPressChangeTag ? (
                             <Pressable
                                 onPress={onPressChangeTag}
@@ -271,7 +272,7 @@ export default function SpikeTagCard({
                                     Change tag
                                 </Text>
                             </Pressable>
-                        ) : null}
+                        ) : null} */}
                     </View>
                 )}
             </View>

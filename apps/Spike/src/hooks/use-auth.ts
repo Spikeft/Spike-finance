@@ -1,13 +1,18 @@
 import AuthService from '@/services/auth-service';
 import {
+    BiometricChallengePayload,
     CreatePinPayload,
     LoginPayload,
+    RefreshTokenPayload,
+    RegisterBiometricPayload,
     RegisterPushTokenPayload,
     RequestPayload,
     ResendOtpPayload,
     UpdateUserDetailsPayload,
+    VerifyBiometricPayload,
     VerifyBvnPayload,
     VerifyOtpPayload,
+    VerifyPinPayload,
 } from '@/types/request-payload';
 import { useMutation } from '@tanstack/react-query';
 
@@ -71,6 +76,26 @@ export const useCreatePin = () => {
     return { createPin, isPending, error, data };
 };
 
+export const useVerifyPin = () => {
+    const { mutateAsync: verifyPin, isPending, error, data } = useMutation({
+        mutationFn: (payload: RequestPayload<VerifyPinPayload, null, null>) => {
+            return AuthService.verifyPin(payload);
+        },
+    });
+
+    return { verifyPin, isPending, error, data };
+};
+
+export const useRefreshToken = () => {
+    const { mutateAsync: refreshToken, isPending, error, data } = useMutation({
+        mutationFn: (payload: RequestPayload<RefreshTokenPayload, null, null>) => {
+            return AuthService.refreshToken(payload);
+        },
+    });
+
+    return { refreshToken, isPending, error, data };
+};
+
 export const useRegisterPushToken = () => {
     const { mutateAsync: registerPushToken, isPending, error, data } = useMutation({
         mutationFn: (payload: RequestPayload<RegisterPushTokenPayload, null, null>) => {
@@ -79,4 +104,34 @@ export const useRegisterPushToken = () => {
     });
 
     return { registerPushToken, isPending, error, data };
+};
+
+export const useRegisterBiometric = () => {
+    const { mutateAsync: registerBiometric, isPending, error, data } = useMutation({
+        mutationFn: (payload: RequestPayload<RegisterBiometricPayload, null, null>) => {
+            return AuthService.registerBiometric(payload);
+        },
+    });
+
+    return { registerBiometric, isPending, error, data };
+};
+
+export const useCreateBiometricChallenge = () => {
+    const { mutateAsync: createBiometricChallenge, isPending, error, data } = useMutation({
+        mutationFn: (payload: RequestPayload<BiometricChallengePayload, null, null>) => {
+            return AuthService.createBiometricChallenge(payload);
+        },
+    });
+
+    return { createBiometricChallenge, isPending, error, data };
+};
+
+export const useVerifyBiometric = () => {
+    const { mutateAsync: verifyBiometric, isPending, error, data } = useMutation({
+        mutationFn: (payload: RequestPayload<VerifyBiometricPayload, null, null>) => {
+            return AuthService.verifyBiometric(payload);
+        },
+    });
+
+    return { verifyBiometric, isPending, error, data };
 };

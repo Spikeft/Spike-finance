@@ -7,8 +7,12 @@ interface ActiveUserState {
     user: User | null;
     setUser: (user: User) => void;
     clearUser: () => void;
+    isLoggedIn: boolean;
+    setIsLoggedIn: (isLoggedIn: boolean) => void;
     isInitialized: boolean;
     setIsInitialized: (isInitialized: boolean) => void;
+    hasHydrated: boolean;
+    setHasHydrated: (hasHydrated: boolean) => void;
 }
 
 const secureStorage = createJSONStorage(() => ({
@@ -28,13 +32,25 @@ export const useActiveUserState = create<ActiveUserState>()(
         (set) => ({
             user: null,
             setUser: (user) => set({ user }),
-            clearUser: () => set({ user: null }),
+            clearUser: () => set({ user: null, isLoggedIn: false }),
+            isLoggedIn: false,
+            setIsLoggedIn: (isLoggedIn) => set({ isLoggedIn }),
             isInitialized: false,
             setIsInitialized: (isInitialized) => set({ isInitialized }),
+            hasHydrated: false,
+            setHasHydrated: (hasHydrated) => set({ hasHydrated }),
         }),
         {
             name: 'active-user',
             storage: secureStorage,
+            partialize: (state) => ({
+                user: state.user,
+                isLoggedIn: state.isLoggedIn,
+                isInitialized: state.isInitialized,
+            }),
+            onRehydrateStorage: () => (state) => {
+                state?.setHasHydrated(true);
+            },
         },
     ),
 );

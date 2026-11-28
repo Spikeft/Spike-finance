@@ -1,13 +1,20 @@
 import { URLS } from "@/constants/urls";
 import {
+    BiometricChallengePayload,
+    BiometricChallengeResponse,
     CreatePinPayload,
     LoginPayload,
+    RefreshTokenPayload,
+    RegisterBiometricPayload,
     RegisterPushTokenPayload,
     RequestPayload,
     ResendOtpPayload,
     UpdateUserDetailsPayload,
+    VerifyBiometricPayload,
+    VerifyBiometricResponse,
     VerifyBvnPayload,
     VerifyOtpPayload,
+    VerifyPinPayload,
 } from "@/types/request-payload";
 import { ServerResponse, VerifyOtpReturnType } from "@spike/shared";
 import httpService from "./httpService";
@@ -66,11 +73,46 @@ export class AuthService {
         return response.data as ServerResponse<any>;
     }
 
+    public async verifyPin(
+        payload: RequestPayload<VerifyPinPayload, null, null>,
+    ): Promise<ServerResponse<{ message: string; valid: boolean }>> {
+        const response = await httpService.post(URLS.auth.verify_pin, payload.body);
+        return response.data as ServerResponse<{ message: string; valid: boolean }>;
+    }
+
+    public async refreshToken(
+        payload: RequestPayload<RefreshTokenPayload, null, null>,
+    ): Promise<ServerResponse<{ message: string; accessToken: string; refreshToken: string; expiresIn: number; sessionId?: string }>> {
+        const response = await httpService.post(URLS.auth.refresh_token, payload.body);
+        return response.data as ServerResponse<{ message: string; accessToken: string; refreshToken: string; expiresIn: number; sessionId?: string }>;
+    }
+
     public async registerPushToken(
         payload: RequestPayload<RegisterPushTokenPayload, null, null>,
     ): Promise<ServerResponse<any>> {
         const response = await httpService.post(URLS.auth.register_push_token, payload.body);
         return response.data as ServerResponse<any>;
+    }
+
+    public async registerBiometric(
+        payload: RequestPayload<RegisterBiometricPayload, null, null>,
+    ): Promise<ServerResponse<any>> {
+        const response = await httpService.post(URLS.auth.register_biometric_device, payload.body);
+        return response.data as ServerResponse<any>;
+    }
+
+    public async createBiometricChallenge(
+        payload: RequestPayload<BiometricChallengePayload, null, null>,
+    ): Promise<ServerResponse<BiometricChallengeResponse>> {
+        const response = await httpService.post(URLS.auth.biometeric_challenge, payload.body);
+        return response.data as ServerResponse<BiometricChallengeResponse>;
+    }
+
+    public async verifyBiometric(
+        payload: RequestPayload<VerifyBiometricPayload, null, null>,
+    ): Promise<ServerResponse<VerifyBiometricResponse>> {
+        const response = await httpService.post(URLS.auth.biometric_verify, payload.body);
+        return response.data as ServerResponse<VerifyBiometricResponse>;
     }
 }
 
